@@ -1,11 +1,12 @@
 <?php
 
+// Bài 3: cấu hình kết nối MySQL (database quanlysach, bảng mã utf8mb4).
 return [
     'class' => \yii\db\Connection::class,
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
+    'dsn' => 'mysql:host=localhost;dbname=quanlysach',
     'username' => 'root',
     'password' => '',
-    'charset' => 'utf8',
+    'charset' => 'utf8mb4',
 
     // Schema cache options (for production environment)
     //'enableSchemaCache' => true,

@@ -153,13 +153,10 @@ class SiteController extends Controller
         return $this->render('about');
     }
 
-    // TODO bài 2.1 (Nam tự gõ): viết action tên "hello" ngay dưới dòng này.
-    //   - Bắt chước actionAbout ở trên: public function action...(): string { ... }
-    //   - Bên trong chỉ cần 1 dòng: return 'Xin chào Yii!';
-    //   - Gõ xong, mở http://localhost:8080/index.php?r=site/hello để xem.
-public function actionHello(): string 
+    // Bài 2: trang Hello. URL: index.php?r=site/hello&ten=Nam
+public function actionHello($ten = 'bạn'): string 
 { 
-    return "Xin chào Yii";
+    return $this->render('hello',['ten'=>$ten]);
 
 }
 
