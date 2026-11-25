@@ -36,8 +36,9 @@ class Book extends \yii\db\ActiveRecord
         return [
             [['author', 'price', 'published_year'], 'default', 'value' => null],
             [['title', 'category_id'], 'required'],
-            [['price'], 'number'],
-            [['published_year', 'category_id'], 'integer'],
+            [['price'], 'number', 'min' => 0, 'tooSmall' => 'Giá trị không được nhỏ hơn 0'],
+            [['published_year'], 'integer', 'min' => 1900, 'max' => 2100, 'tooSmall' => 'Năm xuất bản phải từ 1900', 'tooBig' => 'Năm xuất bản không được quá 2100'],
+            [['category_id'], 'integer'],
             [['title'], 'string', 'max' => 255],
             [['author'], 'string', 'max' => 100],
             [['category_id'], 'exist', 'skipOnError' => true, 'targetClass' => Category::class, 'targetAttribute' => ['category_id' => 'id']],
@@ -50,12 +51,12 @@ class Book extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'title' => 'Title',
-            'author' => 'Author',
-            'price' => 'Price',
-            'published_year' => 'Published Year',
-            'category_id' => 'Category ID',
+            'id' => 'Mã sách',
+            'title' => 'Tên sách',
+            'author' => 'Tác giả',
+            'price' => 'Giá',
+            'published_year' => 'Năm xuất bản',
+            'category_id' => 'Thể loại',
         ];
     }
 

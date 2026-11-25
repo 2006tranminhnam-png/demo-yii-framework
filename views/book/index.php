@@ -34,7 +34,13 @@ $this->params['breadcrumbs'][] = $this->title;
             'author',
             'price',
             'published_year',
-            //'category_id',
+            // TODO bài 7.1 (Nam tự gõ): xóa dòng comment  //'category_id',  bên dưới và thay bằng khối sau:
+            [
+                    'attribute' => 'category_id',
+                       'value' => 'category.name',
+                 ],
+            //   (dấu phẩy ở cuối khối rất quan trọng). Lưu file → tải lại trang r=book.
+
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Book $model, $key, $index, $column) {
