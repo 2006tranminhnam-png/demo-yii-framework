@@ -34,12 +34,11 @@ $this->params['breadcrumbs'][] = $this->title;
             'author',
             'price',
             'published_year',
-            // TODO bài 7.1 (Nam tự gõ): xóa dòng comment  //'category_id',  bên dưới và thay bằng khối sau:
+            // Bài 7.1: cột Thể loại hiện TÊN (qua quan hệ category) thay vì mã số.
             [
-                    'attribute' => 'category_id',
-                       'value' => 'category.name',
-                 ],
-            //   (dấu phẩy ở cuối khối rất quan trọng). Lưu file → tải lại trang r=book.
+                'attribute' => 'category_id',
+                'value' => 'category.name',
+            ],
 
             [
                 'class' => ActionColumn::className(),

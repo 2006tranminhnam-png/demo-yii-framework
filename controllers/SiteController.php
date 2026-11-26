@@ -153,33 +153,21 @@ class SiteController extends Controller
         return $this->render('about');
     }
 
-    // Bài 2: trang Hello. URL: index.php?r=site/hello&ten=Nam
-public function actionHello($ten = 'bạn'): string 
-{ 
-    return $this->render('hello',['ten'=>$ten]);
-
-}
-
-    // TODO bài 8.1c – BÀI TẬP CODE: viết action "toi" (route site/toi) cho biết ai đang dùng web.
-    //   Tự viết hàm actionToi() ngay dưới đây (bắt chước khung của actionHello). Bên trong làm 3 việc:
-    //   1. Tạo biến $laKhach, lấy giá trị từ  Yii::$app->user->isGuest
-    //   2. Dùng if / else để tạo biến $loiChao:
-    //        - là khách        → 'Bạn đang là khách.'
-    //        - đã đăng nhập    → 'Xin chào, ' nối với tên đăng nhập  (tên ở: Yii::$app->user->identity->username)
-    //   3. render view 'toi', gửi sang 2 biến: laKhach và loiChao
-    //   Sau đó sang tạo file views/site/toi.php (xem yêu cầu trong chat).
-
-    public function actionToi(): string 
+    // Bài 2: trang Hello. URL: /site/hello?ten=Nam
+    public function actionHello($ten = 'bạn'): string
     {
-        $laKhach = Yii ::$app->user->isGuest;
-        if($laKhach)
-            {
-                $loiChao='Bạn đang là khách.';
-            }
-            else
-            {
-                $loiChao='Xin chào, ' . Yii::$app->user->identity->username;
-            }
+        return $this->render('hello', ['ten' => $ten]);
+    }
+
+    // Bài 8.1c: trang "Tôi là ai?" (/site/toi) – khách hay đã đăng nhập.
+    public function actionToi(): string
+    {
+        $laKhach = Yii::$app->user->isGuest;
+        if ($laKhach) {
+            $loiChao = 'Bạn đang là khách.';
+        } else {
+            $loiChao = 'Xin chào, ' . Yii::$app->user->identity->username;
+        }
         return $this->render('toi', ['laKhach' => $laKhach, 'loiChao' => $loiChao]);
     }
 }
