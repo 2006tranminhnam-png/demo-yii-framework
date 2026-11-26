@@ -42,7 +42,8 @@ class BookSearch extends Book
      */
     public function search($params, $formName = null)
     {
-        $query = Book::find();
+        // Bài 10.3: with('category') = eager loading, lấy kèm thể loại trong 1 câu SQL (tránh lỗi N+1).
+        $query = Book::find()->with('category');
 
         // add conditions that should always apply here
 
