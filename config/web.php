@@ -20,12 +20,16 @@ $config = [
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
-        '@npm'   => '@vendor/npm-asset',
+        '@npm' => '@vendor/npm-asset',
     ],
     'components' => [
         'request' => [
             // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
             'cookieValidationKey' => 'BgyzINuZUQNZOPAtUr4D6AoT5zm9qXub',
+            // Bài 9.3b: "danh bạ phiên dịch" – gặp Content-Type application/json thì nhờ JsonParser đọc.
+            'parsers' => [
+                'application/json' => \yii\web\JsonParser::class,
+            ],
         ],
         'cache' => [
             'class' => \yii\caching\FileCache::class,
@@ -48,14 +52,19 @@ $config = [
             ],
         ],
         'db' => $db,
-        /*
+        // Bài 9.3a: URL đẹp. Luật REST: /books -> controller book-api (GET/POST/PUT/DELETE tự chia action).
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                [
+                    'class' => \yii\rest\UrlRule::class,
+                    'controller' => ['books' => 'book-api'],
+                ],
             ],
         ],
-        */
+
+
     ],
     'params' => $params,
 ];
