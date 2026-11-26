@@ -7,11 +7,8 @@ use app\models\BookSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
-// TODO bài 8.2 – việc 1 (Nam tự gõ): thêm dòng ngay dưới đây:   use yii\filters\AccessControl;
+use yii\filters\AccessControl;
 
-/**
- * BookController implements the CRUD actions for Book model.
- */
 class BookController extends Controller
 {
     /**
@@ -28,21 +25,24 @@ class BookController extends Controller
                         'delete' => ['POST'],
                     ],
                 ],
-                // TODO bài 8.2 – việc 2 (Nam tự gõ): gõ khối 'access' ngay dưới dòng này (vẫn nằm trong dấu ] bên dưới):
-                //   'access' => [
-                //       'class' => AccessControl::class,
-                //       'rules' => [
-                //           [
-                //               'allow' => true,
-                //               'actions' => ['index', 'view'],
-                //           ],
-                //           [
-                //               'allow' => true,
-                //               'actions' => ['create', 'update', 'delete'],
-                //               'roles' => ['@'],
-                //           ],
-                //       ],
-                //   ],
+                // Bài 8.2: bảo vệ ở cửa – ai cũng xem được, chỉ người đã đăng nhập (@) mới thêm/sửa/xóa.
+                'access' =>
+                    [
+                        'class' => AccessControl::class,
+                        'rules' => [
+                            [
+                                'allow' => true,
+                                'actions' => ['index','view'],
+
+                            ],
+                            [
+                                'allow' => true,
+                                'actions' => ['create', 'update', 'delete'],
+                                'roles' => ['@'],
+                            ]
+                        ]
+
+                    ]
             ]
         );
     }
