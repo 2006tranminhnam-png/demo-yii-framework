@@ -4,26 +4,23 @@
 
 use yii\helpers\Html;
 
-$this->title = 'About';
+$this->title = 'Giới thiệu';
 $this->params['breadcrumbs'][] = $this->title;
-$this->params['meta_description'] = 'Learn more about this Yii2-powered application.';
-$this->params['meta_keywords'] = 'yii, yii2, about, php, framework';
 ?>
-<div class="site-about d-flex align-items-center justify-content-center text-center">
-    <div class="site-about-content mx-auto">
-        <h1 class="display-6 fw-semibold mb-3">This is the About page.</h1>
-
-        <p class="text-body-secondary mb-4">
-            You may modify the following file to customize its content:
-            <?php if (YII_DEBUG): ?>
-                <code class="d-block mt-2"><?= __FILE__ ?></code>
-            <?php endif; ?>
-        </p>
-
-        <?= Html::a(
-            'Go to Homepage',
-            Yii::$app->homeUrl,
-            ['class' => 'btn btn-outline-primary btn-lg'],
-        ) ?>
+<div class="site-about">
+    <div class="lib-detail" style="max-width: 760px;">
+        <div class="lib-eyebrow mb-2">Về dự án</div>
+        <h1><?= Html::encode(Yii::$app->name) ?></h1>
+        <p class="lib-by">Demo đề tài “Tìm hiểu Yii Framework” – môn Web sử dụng Framework.</p>
+        <p>Ứng dụng quản lý sách xây dựng trên <b>Yii 2</b> (mẫu Basic), PHP và MySQL. Các chức năng chính:</p>
+        <ul>
+            <li>Thêm, sửa, xóa, xem sách và thể loại (CRUD sinh bằng Gii), kèm ảnh bìa.</li>
+            <li>Kiểm tra dữ liệu nhập bằng <code>rules()</code>, báo lỗi tiếng Việt.</li>
+            <li>Tìm kiếm, lọc theo thể loại, sắp xếp, xem dạng lưới hoặc bảng.</li>
+            <li>Đăng nhập, phân quyền: khách chỉ xem, người đăng nhập mới được sửa.</li>
+            <li>REST API tại <code>/books</code>, khóa thêm/sửa/xóa bằng token.</li>
+            <li>Tối ưu tốc độ bằng cache và eager loading.</li>
+        </ul>
+        <p class="mb-0 text-body-secondary">Nhóm thực hiện: Nam (trưởng nhóm) – Danh – Trung.</p>
     </div>
 </div>

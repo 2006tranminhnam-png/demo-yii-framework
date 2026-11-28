@@ -1,21 +1,22 @@
 <?php
 
 use yii\helpers\Html;
-use yii\widgets\ActiveForm;
+use yii\bootstrap5\ActiveForm;
 
 /** @var yii\web\View $this */
 /** @var app\models\Category $model */
-/** @var yii\widgets\ActiveForm $form */
+/** @var yii\bootstrap5\ActiveForm $form */
 ?>
 
-<div class="category-form">
+<div class="category-form lib-form-card" style="max-width: 560px;">
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
+    <?= $form->field($model, 'name')->textInput(['maxlength' => true, 'placeholder' => 'Ví dụ: Thiếu nhi']) ?>
 
-    <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+    <div class="d-flex gap-2">
+        <?= Html::submitButton('Lưu thể loại', ['class' => 'btn btn-primary px-4']) ?>
+        <?= Html::a('Hủy', ['index'], ['class' => 'btn btn-link']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

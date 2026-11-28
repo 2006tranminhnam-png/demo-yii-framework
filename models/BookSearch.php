@@ -49,6 +49,9 @@ class BookSearch extends Book
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+            // Giao diện: chưa chọn sắp xếp thì sách mới thêm hiện trước; mỗi trang 12 cuốn
+            'sort' => ['defaultOrder' => ['id' => SORT_DESC]],
+            'pagination' => ['pageSize' => 12],
         ]);
 
         $this->load($params, $formName);

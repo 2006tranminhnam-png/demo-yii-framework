@@ -1,37 +1,45 @@
 <?php
 
 use yii\helpers\Html;
-use yii\widgets\DetailView;
 
 /** @var yii\web\View $this */
 /** @var app\models\Category $model */
 
 $this->title = $model->name;
-$this->params['breadcrumbs'][] = ['label' => 'Categories', 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => 'Thể loại', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
+
+$sach = $model->getBooks()->with('category')->orderBy(['id' => SORT_DESC])->all();
 ?>
 <div class="category-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <div class="lib-page-head">
+        <div>
+            <div class="lib-eyebrow">Thể loại · Mã #<?= Html::encode($model->id) ?></div>
+            <h1><?= Html::encode($this->title) ?></h1>
+            <p class="lib-sub"><?= count($sach) ?> cuốn sách thuộc thể loại này.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <?= Html::a('Sửa tên', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+            <?= Html::a('Xóa', ['delete', 'id' => $model->id], [
+                'class' => 'btn btn-outline-danger',
+                'data' => [
+                    'confirm' => 'Bạn chắc chắn muốn xóa thể loại "' . $model->name . '"?',
+                    'method' => 'post',
+                ],
+            ]) ?>
+        </div>
+    </div>
 
-    <p>
-        <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Delete', ['delete', 'id' => $model->id], [
-            'class' => 'btn btn-danger',
-            'data' => [
-                'confirm' => 'Are you sure you want to delete this item?',
-                'method' => 'post',
-            ],
-        ]) ?>
-    </p>
-
-    <?= DetailView::widget([
-        'model' => $model,
-        'attributes' => [
-            'id',
-            'name',
-        ],
-    ]) ?>
+    <?php if ($sach): ?>
+        <div class="lib-book-grid">
+            <?php foreach ($sach as $s): ?>
+                <?= $this->render('/book/_card', ['model' => $s]) ?>
+            <?php endforeach; ?>
+        </div>
+    <?php else: ?>
+        <div class="lib-empty">Chưa có cuốn sách nào thuộc thể loại này.</div>
+    <?php endif; ?>
 
 </div>

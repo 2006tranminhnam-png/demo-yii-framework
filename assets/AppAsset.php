@@ -26,7 +26,10 @@ class AppAsset extends AssetBundle
     public $basePath = '@webroot';
     public $baseUrl = '@web';
     public $css = [
+        // Giao diện: font có dấu tiếng Việt (Lora cho tiêu đề, Be Vietnam Pro cho chữ thường)
+        'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@600;700&display=swap',
         'css/site.css',
+        'css/library.css',
     ];
     public $js = [
         'js/color-mode.js',

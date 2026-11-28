@@ -1,0 +1,389 @@
+/* ==========================================================================
+   Giao diện "Thư viện Sách" – nạp SAU site.css (xem assets/AppAsset.php)
+   Màu: giấy kem + xanh rêu + vàng đồng. Có bản tối (data-bs-theme="dark").
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"] {
+    --lib-paper: #f6f1e7;
+    --lib-card: #fffdf8;
+    --lib-ink: #22302a;
+    --lib-muted: #6b7068;
+    --lib-line: #e4dccb;
+    --lib-primary: #2f5d50;
+    --lib-primary-dark: #244a40;
+    --lib-primary-soft: #e3ece8;
+    --lib-accent: #b8742f;
+    --lib-accent-soft: #f6e7d4;
+    --lib-shadow: 0 1px 2px rgba(34, 48, 42, .06), 0 6px 18px rgba(34, 48, 42, .08);
+    --lib-shadow-hover: 0 2px 4px rgba(34, 48, 42, .08), 0 14px 32px rgba(34, 48, 42, .16);
+
+    --bs-body-bg: var(--lib-paper);
+    --bs-body-color: var(--lib-ink);
+    --bs-primary: var(--lib-primary);
+    --bs-primary-rgb: 47, 93, 80;
+    --bs-link-color: var(--lib-primary);
+    --bs-link-color-rgb: 47, 93, 80;
+    --bs-link-hover-color: var(--lib-primary-dark);
+    --bs-border-color: var(--lib-line);
+}
+
+[data-bs-theme="dark"] {
+    --lib-paper: #141a18;
+    --lib-card: #1c2421;
+    --lib-ink: #e9e5da;
+    --lib-muted: #a3a89f;
+    --lib-line: #2f3a36;
+    --lib-primary: #7db8a3;
+    --lib-primary-dark: #9ccbb9;
+    --lib-primary-soft: #23332d;
+    --lib-accent: #e0a35f;
+    --lib-accent-soft: #3a2e20;
+    --lib-shadow: 0 0 0 1px var(--lib-line), 0 4px 14px rgba(0, 0, 0, .35);
+    --lib-shadow-hover: 0 0 0 1px var(--lib-line), 0 12px 30px rgba(0, 0, 0, .5);
+
+    --bs-body-bg: var(--lib-paper);
+    --bs-body-color: var(--lib-ink);
+    --bs-primary: var(--lib-primary);
+    --bs-primary-rgb: 125, 184, 163;
+    --bs-link-color: var(--lib-primary);
+    --bs-link-color-rgb: 125, 184, 163;
+    --bs-link-hover-color: var(--lib-primary-dark);
+    --bs-border-color: var(--lib-line);
+}
+
+body {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--lib-paper);
+    color: var(--lib-ink);
+}
+
+h1, h2, h3, .lib-serif, .navbar-brand {
+    font-family: "Lora", Georgia, "Times New Roman", serif;
+}
+
+h1 { font-weight: 700; letter-spacing: -.01em; }
+
+main > .container { padding-top: 88px; }
+
+/* ---------- Nút ---------- */
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: var(--lib-primary);
+    --bs-btn-border-color: var(--lib-primary);
+    --bs-btn-hover-bg: var(--lib-primary-dark);
+    --bs-btn-hover-border-color: var(--lib-primary-dark);
+    --bs-btn-active-bg: var(--lib-primary-dark);
+    --bs-btn-active-border-color: var(--lib-primary-dark);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+[data-bs-theme="dark"] .btn-primary,
+[data-bs-theme="dark"] .btn-success {
+    --bs-btn-color: #10201a;
+    --bs-btn-hover-color: #10201a;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--lib-primary);
+    --bs-btn-border-color: var(--lib-primary);
+    --bs-btn-hover-bg: var(--lib-primary);
+    --bs-btn-hover-border-color: var(--lib-primary);
+    --bs-btn-hover-color: #fff;
+}
+.btn-accent {
+    --bs-btn-bg: var(--lib-accent);
+    --bs-btn-border-color: var(--lib-accent);
+    --bs-btn-hover-bg: #9f6326;
+    --bs-btn-hover-border-color: #9f6326;
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+.btn { border-radius: .6rem; font-weight: 500; }
+
+/* ---------- Thanh điều hướng ---------- */
+#header .navbar {
+    background: var(--lib-card) !important;
+    border-bottom: 1px solid var(--lib-line);
+    box-shadow: 0 2px 10px rgba(34, 48, 42, .05);
+    --bs-navbar-color: var(--lib-muted);
+    --bs-navbar-hover-color: var(--lib-primary);
+    --bs-navbar-active-color: var(--lib-primary);
+    --bs-navbar-brand-color: var(--lib-ink);
+    --bs-navbar-brand-hover-color: var(--lib-primary);
+}
+#header .navbar-toggler { border-color: var(--lib-line); }
+[data-bs-theme="light"] #header .navbar-toggler-icon { filter: invert(1) brightness(.4); }
+.navbar > .container { align-items: center; }
+.navbar-brand { font-weight: 700; font-size: 1.35rem; display: flex; align-items: center; gap: .5rem; }
+.lib-brand-icon { width: 30px; height: 30px; color: var(--lib-accent); }
+#header .nav-link { font-weight: 500; border-radius: .5rem; padding-left: .8rem !important; padding-right: .8rem !important; }
+#header .nav-link.active { background: var(--lib-primary-soft); }
+#header .nav-link.logout,
+.nav li > form > button.logout { color: var(--lib-muted); }
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb { font-size: .9rem; margin-bottom: 1.25rem; }
+
+/* ---------- Tiêu đề trang ---------- */
+.lib-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.lib-page-head h1 { margin: 0; font-size: 2rem; }
+.lib-page-head .lib-sub { color: var(--lib-muted); margin: .25rem 0 0; }
+.lib-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--lib-accent);
+}
+
+/* ---------- Thanh công cụ (tìm, lọc, sắp xếp, đổi kiểu xem) ---------- */
+.lib-toolbar {
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1rem;
+    padding: .9rem;
+    box-shadow: var(--lib-shadow);
+    margin-bottom: 1.5rem;
+}
+.lib-toolbar .form-control,
+.lib-toolbar .form-select { background-color: var(--lib-paper); border-color: var(--lib-line); }
+.lib-view-switch .btn { min-width: 44px; }
+.lib-view-switch .btn.active { background: var(--lib-primary); border-color: var(--lib-primary); color: #fff; }
+
+/* ---------- Thẻ sách ---------- */
+.lib-book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1.5rem 1.25rem;
+}
+.lib-book {
+    display: flex;
+    flex-direction: column;
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1rem;
+    padding: .75rem .75rem 1rem;
+    box-shadow: var(--lib-shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+}
+.lib-book:hover { transform: translateY(-4px); box-shadow: var(--lib-shadow-hover); color: inherit; }
+.lib-book .lib-cover { margin-bottom: .8rem; }
+.lib-book-title { font-family: "Lora", Georgia, serif; font-weight: 700; font-size: 1.02rem; line-height: 1.3; margin: 0 0 .2rem; }
+.lib-book-author { color: var(--lib-muted); font-size: .88rem; margin: 0 0 .6rem; }
+.lib-book-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.lib-price { font-weight: 700; color: var(--lib-accent); white-space: nowrap; }
+
+/* ---------- Ảnh bìa ---------- */
+.lib-cover {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: .5rem;
+    overflow: hidden;
+    background: var(--lib-primary-soft);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18), inset 4px 0 0 rgba(0, 0, 0, .08);
+}
+.lib-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lib-cover::after { /* gáy sách */
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 6px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .08), transparent);
+}
+.lib-cover-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    background: linear-gradient(160deg, var(--lib-primary) 0%, var(--lib-primary-dark) 100%);
+    color: #f6f1e7;
+    font-family: "Lora", Georgia, serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+.lib-cover-empty small { display: block; font-family: "Be Vietnam Pro", sans-serif; font-weight: 400; font-size: .75rem; opacity: .8; margin-top: .5rem; }
+
+/* ---------- Nhãn thể loại ---------- */
+.lib-tag {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    background: var(--lib-primary-soft);
+    color: var(--lib-primary);
+    white-space: nowrap;
+    text-decoration: none;
+}
+a.lib-tag:hover { background: var(--lib-primary); color: #fff; }
+
+/* ---------- Trang chủ ---------- */
+.lib-hero {
+    position: relative;
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1.5rem;
+    padding: 2.75rem 2.5rem;
+    overflow: hidden;
+    box-shadow: var(--lib-shadow);
+    margin-bottom: 2.5rem;
+}
+.lib-hero::before {
+    content: '';
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--lib-accent-soft) 0%, transparent 70%);
+    pointer-events: none;
+}
+.lib-hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+.lib-hero .lead { color: var(--lib-muted); max-width: 34rem; }
+.lib-stats { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
+.lib-stat {
+    background: var(--lib-paper);
+    border: 1px solid var(--lib-line);
+    border-radius: .9rem;
+    padding: .75rem 1.1rem;
+    min-width: 130px;
+}
+.lib-stat b { display: block; font-family: "Lora", Georgia, serif; font-size: 1.6rem; color: var(--lib-primary); line-height: 1.1; }
+.lib-stat span { font-size: .82rem; color: var(--lib-muted); }
+
+.lib-shelf { position: relative; height: 300px; }
+.lib-shelf .lib-cover {
+    position: absolute;
+    width: 150px;
+    bottom: 18px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+    transition: transform .25s ease;
+}
+.lib-shelf .lib-cover:nth-child(1) { left: 0;    transform: rotate(-9deg); z-index: 1; }
+.lib-shelf .lib-cover:nth-child(2) { left: 22%;  transform: rotate(-3deg) translateY(-14px); z-index: 2; }
+.lib-shelf .lib-cover:nth-child(3) { left: 44%;  transform: rotate(4deg) translateY(-6px); z-index: 3; }
+.lib-shelf:hover .lib-cover:nth-child(1) { transform: rotate(-12deg) translateX(-10px); }
+.lib-shelf:hover .lib-cover:nth-child(3) { transform: rotate(7deg) translateX(10px); }
+.lib-shelf::after { /* tấm kệ gỗ */
+    content: '';
+    position: absolute;
+    left: -10px;
+    right: 0;
+    bottom: 0;
+    height: 18px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #a26a35, #7c4f25);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .2);
+}
+
+.lib-section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 0 0 1.1rem; }
+.lib-section-title h2 { font-size: 1.5rem; margin: 0; }
+
+.lib-cat-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1rem;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--lib-shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.lib-cat-card:hover { transform: translateY(-3px); box-shadow: var(--lib-shadow-hover); color: inherit; }
+.lib-cat-card b { font-family: "Lora", Georgia, serif; font-size: 1.1rem; }
+.lib-cat-card .lib-count { color: var(--lib-muted); font-size: .9rem; }
+
+/* ---------- Trang chi tiết sách ---------- */
+.lib-detail {
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--lib-shadow);
+}
+.lib-detail .lib-cover { max-width: 300px; margin: 0 auto; }
+.lib-detail h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: .35rem; }
+.lib-detail .lib-by { color: var(--lib-muted); font-size: 1.1rem; margin-bottom: 1.25rem; }
+.lib-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 1.5rem 0; }
+.lib-fact { background: var(--lib-paper); border: 1px solid var(--lib-line); border-radius: .8rem; padding: .7rem .9rem; }
+.lib-fact span { display: block; font-size: .78rem; color: var(--lib-muted); text-transform: uppercase; letter-spacing: .06em; }
+.lib-fact b { font-size: 1.05rem; }
+
+/* ---------- Form ---------- */
+.lib-form-card {
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: var(--lib-shadow);
+}
+.lib-form-card .form-control,
+.lib-form-card .form-select { background-color: var(--lib-paper); }
+.lib-form-card .form-label { font-weight: 600; }
+.lib-cover-preview { max-width: 220px; margin: 0 auto 1rem; }
+
+/* ---------- Bảng GridView ---------- */
+.lib-table-wrap {
+    background: var(--lib-card);
+    border: 1px solid var(--lib-line);
+    border-radius: 1rem;
+    padding: .5rem .75rem;
+    box-shadow: var(--lib-shadow);
+    overflow-x: auto;
+}
+.lib-table-wrap .table { --bs-table-bg: transparent; margin-bottom: .5rem; vertical-align: middle; }
+.lib-table-wrap .table > thead th { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--lib-muted); border-bottom-width: 2px; }
+.lib-table-wrap .table > thead th a { color: var(--lib-ink); text-decoration: none; }
+.lib-thumb { width: 44px; aspect-ratio: 2 / 3; border-radius: .3rem; object-fit: cover; box-shadow: 0 1px 4px rgba(0, 0, 0, .2); }
+.lib-thumb-empty { display: inline-block; width: 44px; aspect-ratio: 2 / 3; border-radius: .3rem; background: var(--lib-primary-soft); }
+.lib-table-wrap .summary,
+.lib-summary { color: var(--lib-muted); font-size: .9rem; margin: .25rem 0 .75rem; }
+
+/* ---------- Phân trang ---------- */
+.pagination { --bs-pagination-color: var(--lib-primary); --bs-pagination-active-bg: var(--lib-primary); --bs-pagination-active-border-color: var(--lib-primary); margin-top: 1.5rem; }
+
+/* ---------- Trống ---------- */
+.lib-empty {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--lib-muted);
+    background: var(--lib-card);
+    border: 1px dashed var(--lib-line);
+    border-radius: 1rem;
+}
+
+/* ---------- Trang đăng nhập ---------- */
+.login-split-card { background-color: var(--lib-card) !important; border: 1px solid var(--lib-line) !important; }
+.login-brand-panel { background: linear-gradient(150deg, var(--lib-primary) 0%, #1d3b33 100%) !important; }
+.login-brand-panel::before {
+    background:
+        radial-gradient(circle at 85% 15%, rgba(184, 116, 47, .45) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(246, 241, 231, .12) 0%, transparent 50%) !important;
+}
+.login-split-card .form-control { background: transparent; }
+
+/* ---------- Chân trang ---------- */
+#footer { background: var(--lib-card) !important; border-top: 1px solid var(--lib-line); }
+
+@media (max-width: 575.98px) {
+    .lib-hero { padding: 1.75rem 1.25rem; }
+    .lib-book-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem .75rem; }
+    .lib-detail { padding: 1.25rem; }
+}

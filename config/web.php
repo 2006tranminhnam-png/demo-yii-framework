@@ -5,6 +5,7 @@ $db = require __DIR__ . '/db.php';
 
 $config = [
     'id' => 'basic',
+    'name' => 'Thư viện Sách',
     'basePath' => dirname(__DIR__),
     'language' => 'vi',
     'bootstrap' => ['log'],

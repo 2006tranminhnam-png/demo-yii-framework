@@ -8,26 +8,36 @@ use yii\bootstrap5\Nav;
 use yii\bootstrap5\NavBar;
 use yii\helpers\Html;
 
+// Giao diện: menu tiếng Việt. 'active' tô sáng mục đang xem theo controller hiện tại.
+$controllerId = Yii::$app->controller->id;
 $items = [
     [
-        'label' => 'Home',
+        'label' => 'Trang chủ',
         'url' => ['/site/index'],
     ],
     [
-        'label' => 'About',
+        'label' => 'Kho sách',
+        'url' => ['/book/index'],
+        'active' => $controllerId === 'book',
+    ],
+    [
+        'label' => 'Thể loại',
+        'url' => ['/category/index'],
+        'active' => $controllerId === 'category',
+    ],
+    [
+        'label' => 'Giới thiệu',
         'url' => ['/site/about'],
     ],
+];
+$userItems = [
     [
-        'label' => 'Contact',
-        'url' => ['/site/contact'],
-    ],
-    [
-        'label' => 'Login',
+        'label' => 'Đăng nhập',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,
     ],
     [
-        'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username ?? '') . ')',
+        'label' => 'Đăng xuất (' . Html::encode(Yii::$app->user->identity?->username ?? '') . ')',
         'url' => ['/site/logout'],
         'linkOptions' => [
             'data-method' => 'post',
@@ -37,28 +47,38 @@ $items = [
     ],
 ];
 
+// Biểu tượng cuốn sách mở (SVG vẽ trực tiếp, không cần file ảnh)
+$brandIcon = '<svg class="lib-brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    . '<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>';
+
 ?>
 <header id="header">
     <?php NavBar::begin(
         [
-            'brandLabel' => Yii::$app->name,
+            'brandLabel' => $brandIcon . Html::encode(Yii::$app->name),
             'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
+            'options' => ['class' => 'navbar-expand-md fixed-top'],
         ],
     ) ?>
     <?= Nav::widget(
         [
             'options' => ['class' => 'navbar-nav me-auto'],
-            'encodeLabels' => false,
             'items' => $items,
+        ],
+    ) ?>
+    <?= Nav::widget(
+        [
+            'options' => ['class' => 'navbar-nav'],
+            'encodeLabels' => false,
+            'items' => $userItems,
         ],
     ) ?>
     <?= Html::button(
         '&#127769;',
         [
             'id' => 'theme-toggle',
-            'class' => 'btn btn-link nav-link fs-5',
-            'aria-label' => 'Switch to dark mode',
+            'class' => 'btn btn-link nav-link fs-5 ms-md-2',
+            'aria-label' => 'Đổi giao diện sáng/tối',
         ],
     ) ?>
     <?php NavBar::end() ?>

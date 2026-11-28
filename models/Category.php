@@ -41,9 +41,18 @@ class Category extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'name' => 'Name',
+            'id' => 'Mã thể loại',
+            'name' => 'Tên thể loại',
         ];
+    }
+
+    /**
+     * Danh sách [id => tên] dùng cho ô chọn thể loại (form sách, ô lọc GridView).
+     * Ví dụ: [1 => 'Văn học', 2 => 'Khoa học']
+     */
+    public static function getList(): array
+    {
+        return \yii\helpers\ArrayHelper::map(self::find()->orderBy('name')->all(), 'id', 'name');
     }
 
     /**
