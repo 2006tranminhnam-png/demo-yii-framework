@@ -23,7 +23,7 @@ Lịch sử commit đi theo từng bài (`Xong bài 1`, `Xong bài 2-5`…). M�
 
 ## Yêu cầu
 
-- **PHP 8.2 trở lên**, bật các extension: `pdo_mysql`, `mbstring`, `intl`, `fileinfo`
+- **PHP 8.2 trở lên**, bật các extension: `pdo_mysql`, `mbstring`, `fileinfo` (nên bật thêm `intl`)
 - **Composer** 2
 - **MySQL 8** (hoặc MariaDB)
 
@@ -91,6 +91,6 @@ Thêm, sửa, xóa qua API cần header `Authorization: Bearer 100-token`. Thử
 | `SQLSTATE[HY000] [2002]` | MySQL chưa bật. Laragon: bấm *Start All*. |
 | `SQLSTATE[HY000] [1049] Unknown database` | Chưa tạo database `quanlysach` (bước 3). |
 | `composer` không chạy được | Chưa cài Composer, hoặc chưa mở terminal của Laragon. |
-| Báo thiếu extension (`intl`, `fileinfo`…) | Bật extension đó trong `php.ini` (Laragon: Menu → PHP → Extensions). |
+| Báo thiếu extension (`pdo_mysql`, `fileinfo`…) | Bật extension đó trong `php.ini` (Laragon: Menu → PHP → Extensions). |
 | Thêm cột mới mà Yii không thấy | Đã bật cache cấu trúc bảng; chạy `php yii cache/flush-schema`. |
 | Cổng 8080 đã bị dùng | Chạy `php yii serve --port=8081` rồi mở <http://localhost:8081>. |
